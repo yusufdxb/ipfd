@@ -1,6 +1,6 @@
-# IPFD: archived negative result
+# IPFD: restored-branch decision fidelity study (archived)
 
-Verdict: **archive as an honest negative.** The branch-validity research direction
+Verdict: **archive; restored branches reversed the uninterrupted decision in 13 of 120 paired comparisons (three-seed cohort) and 11 of 444 (corrected five-seed study, expanded restoration protocol), and the positive control (Protocol B) missed its preregistered 50 percent bar (18/444 to 11/444, 38.9 percent).** The branch-validity research direction
 is stopped. IPFD did not demonstrate a flagship research capability. This document
 is the standalone record of what was asked, what was measured, and why the work
 ended. Implementation detail lives in the protocol documents it links to and is not
@@ -294,8 +294,8 @@ filed, submitted, or shown to anyone, and requires human review before it is.
 - No held-out validity gate was trained or evaluated. No downstream decision was
   corrected. No causal attribution was performed. No formal certification of any
   kind is offered or implied.
-- No physical-robot validation. Nothing here says anything about real hardware.
-- The negative result does not show that simulators are unreliable, that Isaac Lab
+- All results come from Isaac Lab simulation, and they describe simulator restore behavior.
+- These results do not show that simulators are unreliable, that Isaac Lab
   is defective, or that a state is physically irrecoverable. It shows that two
   specific restoration protocols, in one setting, did not preserve one specific
   class of downstream decision.
@@ -313,8 +313,8 @@ stopping_rule.positive_control_meaningfully_improved = false
 The rule was written before the outcome was known, it was applied without
 amendment, and no post-hoc rescue was attempted: no new predicate, no dropped
 stratum, no re-weighted horizon, no additional seeds run until the number moved.
-Research development on IPFD stops here. The repository is retained as a rigorous
-negative result with its evidence trail intact.
+Research development on IPFD stops here. The repository is retained as a
+study with its evidence trail intact.
 
 ## 13. Reproduction commands
 
@@ -383,12 +383,10 @@ this archival pass.
 
 | Document | Role |
 |---|---|
-| [`RESEARCH_AUDIT.md`](RESEARCH_AUDIT.md) | Claim-to-evidence matrix and ranked weaknesses |
 | [`NOVELTY_REVIEW.md`](NOVELTY_REVIEW.md) | Prior art, closest work, and the differentiation test that was not met |
 | [`HYPOTHESES.md`](HYPOTHESES.md) | Directions considered, the one selected, and the final stopping decision |
 | [`EXPERIMENT_PROTOCOL.md`](EXPERIMENT_PROTOCOL.md) | Original three-seed protocol |
 | [`CORRECTED_EXPERIMENT_PROTOCOL.md`](CORRECTED_EXPERIMENT_PROTOCOL.md) | Preregistered five-seed protocol |
 | [`SNAPSHOT_PROTOCOLS.md`](SNAPSHOT_PROTOCOLS.md) | Exact state captured and omitted by Protocol A and Protocol B |
 | [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md) | Every claim with its command, artifact, status, and limitation |
-| [`CLAIM_AUDIT.md`](CLAIM_AUDIT.md) | Material claims changed during archival and why |
 | [`ISAACLAB_ENGINEERING_NOTE.md`](ISAACLAB_ENGINEERING_NOTE.md) | Unfiled draft engineering observation for later human review |

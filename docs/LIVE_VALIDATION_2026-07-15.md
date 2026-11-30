@@ -25,7 +25,7 @@ Task: `Isaac-Lift-Cube-Franka-v0`.
 Published checkpoint SHA-256:
 `fb658f989bf5ebf35b20347813275979a6778ade8d3823d12eb3190612f9e36d`.
 
-## Runtime smoke
+## Runtime integration check
 
 Command shape:
 

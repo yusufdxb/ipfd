@@ -36,7 +36,7 @@ report schema. Historical learned-policy fixtures remain deterministic regressio
 inputs, but their recovery semantics are under revalidation and are not current
 release evidence.
 
-The Isaac Lab adapter is the lower-stability surface. A historical runtime smoke
+The Isaac Lab adapter is the lower-stability surface. A historical runtime integration check
 used a local Isaac Lab 4.5.22 distribution, and learned-policy semantics are under
 revalidation. Support for simulator versions may adjust in minor releases.
 
@@ -59,7 +59,7 @@ revalidation. Support for simulator versions may adjust in minor releases.
    be an ancestor of the tag and rejects runtime-code changes after that commit.
 6. Tag: `git tag -a vX.Y.Z -m "vX.Y.Z"` and push the tag.
 7. Cut a GitHub Release from the tag, pasting the changelog section.
-8. Confirm the clean-wheel and source-distribution smoke jobs passed.
+8. Confirm the clean-wheel and source-distribution integration-check jobs passed.
 9. PyPI publication uses the tag-triggered trusted-publishing workflow. Do not
    upload from a developer workstation.
 

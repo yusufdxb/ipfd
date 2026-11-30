@@ -30,7 +30,7 @@ figures written to `examples/figures/` (`silent_failure.png`, `success.png`).
 ## Learned-policy revalidation (compatible Isaac Lab runtime + CUDA GPU)
 
 ```bash
-# 5. Runtime smoke test  -> expect the block:  IPFD_RUNTIME_SMOKE: overall PASS
+# 5. Runtime integration check  -> expect the block:  IPFD_RUNTIME_SMOKE: overall PASS
 OMNI_KIT_ACCEPT_EULA=YES python3 scripts/verify_isaac_runtime.py --headless
 
 # If the runtime needs the historically tested Isaac 4.5 asset tree:

@@ -9,7 +9,7 @@ percent) to 11/444 (2.48 percent). This is a 38.9 percent relative reduction,
 below the preregistered 50 percent threshold, despite improvement in four of
 five seed groups. The held-out validity gate and downstream correction were not
 run because continuing would violate the stopping rule. The project therefore
-receives the final verdict `Archive as an honest negative`.
+receives the final verdict `Archive`.
 
 ## Ranked decision
 

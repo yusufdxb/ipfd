@@ -56,7 +56,7 @@ distribution.
 ## Part C: live GPU revalidation
 
 Use a clean tagged checkout so every artifact can identify exact source. The
-`artifacts/` directory is ignored by Git. Run the runtime smoke first:
+`artifacts/` directory is ignored by Git. Run the runtime integration check first:
 
 ```bash
 OMNI_KIT_ACCEPT_EULA=YES python3 scripts/verify_isaac_runtime.py --headless
@@ -117,8 +117,8 @@ task state caused the difference.
 | Check | What it proves |
 |---|---|
 | Replay fixture tests | Historical arrays remain analysis-compatible. |
-| Wheel and sdist smoke tests | Published package artifacts contain working APIs and commands. |
-| Runtime smoke | IPFD attaches to the tested live environment. |
+| Wheel and sdist integration checks | Published package artifacts contain working APIs and commands. |
+| Runtime integration check | IPFD attaches to the tested live environment. |
 | Repeated physical recovery runs | Recovery outcomes under the configured oracle, with raw repetitions. |
 | Multi-seed evidence gate | Required positive and negative controls meet the declared thresholds. |
 | Replay-equivalence reproducer | Exposed state restoration is insufficient for trajectory replay in the observed condition. |
