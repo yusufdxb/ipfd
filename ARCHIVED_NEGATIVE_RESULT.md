@@ -383,12 +383,10 @@ this archival pass.
 
 | Document | Role |
 |---|---|
-| [`RESEARCH_AUDIT.md`](RESEARCH_AUDIT.md) | Claim-to-evidence matrix and ranked weaknesses |
 | [`NOVELTY_REVIEW.md`](NOVELTY_REVIEW.md) | Prior art, closest work, and the differentiation test that was not met |
 | [`HYPOTHESES.md`](HYPOTHESES.md) | Directions considered, the one selected, and the final stopping decision |
 | [`EXPERIMENT_PROTOCOL.md`](EXPERIMENT_PROTOCOL.md) | Original three-seed protocol |
 | [`CORRECTED_EXPERIMENT_PROTOCOL.md`](CORRECTED_EXPERIMENT_PROTOCOL.md) | Preregistered five-seed protocol |
 | [`SNAPSHOT_PROTOCOLS.md`](SNAPSHOT_PROTOCOLS.md) | Exact state captured and omitted by Protocol A and Protocol B |
 | [`EVIDENCE_LEDGER.md`](EVIDENCE_LEDGER.md) | Every claim with its command, artifact, status, and limitation |
-| [`CLAIM_AUDIT.md`](CLAIM_AUDIT.md) | Material claims changed during archival and why |
 | [`ISAACLAB_ENGINEERING_NOTE.md`](ISAACLAB_ENGINEERING_NOTE.md) | Unfiled draft engineering observation for later human review |

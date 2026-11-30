@@ -5,7 +5,7 @@ Statuses:
 - **Verified:** directly reproduced by the listed command.
 - **Partial:** supported only under the stated scope.
 - **Falsified:** the tested claim produced a counterexample.
-- **Unverified:** no adequate experiment exists.
+- **Open:** no adequate experiment exists.
 - **Historical only:** numerical output reproduced, scientific interpretation
   rejected.
 
@@ -23,23 +23,23 @@ Statuses:
 | Restored branches preserve terminal decisions under the expanded protocol | Reproduction command in `EXPERIMENT_PROTOCOL.md` | Clean raw report SHA-256 `86189ab525c394d24d6e1b8b26427850ad5822bae9bd3789074e4c4985b9cad2` | Falsified | Three seeds, correlated branch comparisons |
 | Universal decision fidelity is false in the clean slice | Same command | 13 of 120 disagreements, 10 of 60 exact-action | Verified | Narrow task and protocol |
 | Immediate observation equality guarantees the same decision | `python3 scripts/analyze_branch_validity.py ...` | 120 of 120 immediate equal, 13 terminal disagreements | Falsified | Archived cohort |
-| A five-percent decision-validity envelope is certified | Same analysis command | Zero passing phase-controller cells | Unverified | Sample too small and correlated; fail-closed gate correctly rejects certification |
+| A five-percent decision-validity envelope is certified | Same analysis command | Zero passing phase-controller cells | Open | Sample too small and correlated; fail-closed gate correctly rejects certification |
 | The corrected paired design removes duplicated branch points, mislabeled horizons, and unmatched disturbances | Primary command in `CORRECTED_EXPERIMENT_PROTOCOL.md` | Ten worker control blocks in `results/branch_validity/corrected_five_seed/protocol_comparison.json` | Verified | One task and one checkpoint |
 | Protocol B meaningfully improves exact-action sustained-lift fidelity under the preregistered rule | Same primary command | Protocol A 18/444 disagreements, Protocol B 11/444, 38.9 percent relative reduction | Falsified | Required reduction was at least 50 percent; four of five seeds improved |
 | Protocol B reduces primary disagreement at all | Same primary command | Seed-paired mean difference -1.57 percentage points, five seed groups | Partial | Only five independent units; the effect is smaller than the preregistered meaningful threshold |
 | Protocol B makes restored exact-action decisions universally valid | Same primary command | 11/444 primary disagreements and 39/1332 across all three predicates | Falsified | Remaining errors concentrate at 30 and 90 steps and gripper interruption |
 | Short exact-action horizons are decision-faithful in the corrected sample | `python3 scripts/analyze_snapshot_protocol_study.py --study-dir results/branch_validity/corrected_five_seed` | Protocol B had 0/74 primary disagreements at 1, 3, 5, and 10 steps | Partial | Finite sample, one task, and no held-out validity gate |
-| A held-out empirical validity gate beats simple heuristics | Not run because the positive-control threshold failed | `validity_gate_results.json` | Unverified | Stopping rule prohibited training or evaluation |
-| Validity gating corrects a PoNR, controller ranking, or checkpoint decision | Not run because the gate stage was ineligible | `downstream_decision_results.json` | Unverified | No downstream correction was demonstrated |
+| A held-out empirical validity gate beats simple heuristics | Skipped because the positive-control threshold failed | `validity_gate_results.json` | Open | Stopping rule prohibited training or evaluation |
+| Validity gating corrects a PoNR, controller ranking, or checkpoint decision | Skipped because the gate stage was ineligible | `downstream_decision_results.json` | Open | No downstream correction was demonstrated |
 | Counterfactual Branch Validity should continue as the flagship direction | Corrected five-seed stopping rule | `STOP_BRANCH_VALIDITY_DIRECTION` | Falsified | The project should be archived under the user-specified rule |
 | Historical scripted boundary equals 138 | `OMNI_KIT_ACCEPT_EULA=YES <isaac-python> scripts/verify_pnor_grasped.py --headless --asset_root <asset-root>` | Printed PoNR 138 | Historical only | One seed, scripted controller, injected fault, nonmonotone raw labels |
 | Historical boundary predicts failure by 0.42 seconds | Same command | Printed timing | Falsified as an interpretation | Failure index is the terminal horizon |
 | Learned teleport alarm is actionable | `python3 scripts/evaluate_actionability.py tests/fixtures/learned_teleport_rollout.npz --disturbance-onset 56 --probe-stride 8` | Alarm 20, boundary interval 49 to 56 | Falsified | Alarm precedes disturbance and actionable window is empty |
-| Recovery repeat agreement is a confidence interval | Existing repeated-probe API | None | Unverified | Deterministic repeats are not independent trials |
-| PoNR is stable across task, seed, policy, timestep, threshold, and restore error | None | None | Unverified | Current branch fidelity is already negative |
-| IPFD performs causal attribution | `python3 scripts/benchmark_comparison.py` | 25 hand-authored synthetic contract cases | Unverified | Contract data is not a randomized causal validation |
-| IPFD improves training or policy selection | None | None | Unverified | No comparative downstream experiment |
-| Backend-independent or sim-to-real recoverability | None | None | Unverified | No second backend or physical validation |
+| Recovery repeat agreement is a confidence interval | Existing repeated-probe API | None | Open | Deterministic repeats are not independent trials |
+| PoNR is stable across task, seed, policy, timestep, threshold, and restore error | None | None | Open | Current branch fidelity is already negative |
+| IPFD performs causal attribution | `python3 scripts/benchmark_comparison.py` | 25 hand-authored synthetic contract cases | Open | Contract data is not a randomized causal validation |
+| IPFD improves training or policy selection | None | None | Open | No comparative downstream experiment |
+| Backend-independent or sim-to-real recoverability | None | None | Open | No second backend or physical validation |
 
 ## Machine-readable evidence
 
