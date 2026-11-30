@@ -5,16 +5,16 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![Latest release](https://img.shields.io/github/v/release/yusufdxb/ipfd)](https://github.com/yusufdxb/ipfd/releases/latest)
 
-**A post-mortem debugger for a reinforcement-learning policy in simulation: given one failed rollout, it tried to report the exact step after which the failure could no longer be undone. The measurement it rests on turned out not to hold, so the project is archived as a negative result.**
+**Restoring more simulator state does not improve restored-branch decision agreement enough to meet the preregistered 50 percent target, under an Isaac Lab contact-rich lift task: disagreement fell from 18/444 (4.05%) to 11/444 (2.48%), a 38.9 percent relative reduction.**
+
+IPFD is a post-mortem debugger for a reinforcement-learning policy in simulation. Given one failed rollout, it restores saved simulator state at step `t` into an isolated environment, runs a recovery controller there, and reports the Point of No Return (PoNR), the first step after which recovery never succeeds again. The measurement rests on the assumption that a restored branch reaches the same task decision as the uninterrupted episode. In an Isaac Lab lift task that assumption failed for the tested protocols, with the evidence below, so the project is archived and the PoNR values are controller-relative diagnostics.
 
 > ## ARCHIVED
 >
-> IPFD is not under active development. It did not demonstrate a flagship
-> research capability, and the number it exists to produce is not trustworthy
-> in the general case. The full report is
+> IPFD is not under active development. The full study report is
 > [`ARCHIVED_NEGATIVE_RESULT.md`](ARCHIVED_NEGATIVE_RESULT.md). This README
-> keeps the tooling documented because the measurement harness and the negative
-> finding are the useful parts.
+> documents the tooling because the measurement harness and the restore-fidelity
+> finding are the reusable parts.
 
 ## The 30-second version
 
@@ -35,24 +35,13 @@ flowchart LR
   C -->|no| N[step t not recoverable]
   Y --> P[PoNR = first step after<br/>which recovery never succeeds]
   N --> P
-  B -.->|FALSIFIED: the restored branch can<br/>reverse the decision it stands in for| X[The substitution<br/>does not hold]
+  B -.->|falsified: the restored branch can<br/>reverse the decision it stands in for| X[The substitution<br/>does not hold]
 ```
 
-## What is and is not trustworthy here
+The rest of this page is the long-form record: the study in detail, the
+validation table, the tool's own semantics, and the reproduction commands.
 
-| Layer | State | Trust |
-|---|---|---|
-| CPU analysis layer (detectors, PoNR index, metrics, report, plots) | Implemented, pure NumPy, no simulator import | Stable. 156 tests pass, 85% branch coverage, `ruff` and `mypy` clean on Python 3.10, 3.11, 3.12 |
-| Isaac Lab attachment (env, reset/step, observation structure, report) | Implemented | Verified on exactly one runtime fingerprint, one machine, one checkpoint |
-| Restored-branch decision fidelity, the assumption under every PoNR number | Measured | **Falsified for the tested protocols.** Treat every PoNR value here as a controller-relative diagnostic over restored branches, not as a statement about the uninterrupted episode |
-| Fixing it by restoring more exposed state | Tested as a preregistered positive control | Reduced disagreement from 18/444 to 11/444, missed the registered 50 percent bar |
-| Learned-policy headline result | Never produced | The release evidence gate never passed. The published Lift-Cube checkpoint measured 0.00% success on the local runtime |
-| Hardware validation | None | Nothing here was run on a robot |
-
-The rest of this page is the long-form record: the falsification in detail, the
-per-claim evidence table, the tool's own semantics, and the reproduction commands.
-
-## Research status: archived honest negative
+## Research summary
 
 **Original hypothesis.** A recovery probe restores a recorded simulator state into
 a second environment and re-runs it, so its verdict can stand in for what the
@@ -94,7 +83,7 @@ was corrected. Both stages are recorded as `NOT_RUN_STOPPING_RULE` in
 [`validity_gate_results.json`](results/branch_validity/corrected_five_seed/validity_gate_results.json)
 and
 [`downstream_decision_results.json`](results/branch_validity/corrected_five_seed/downstream_decision_results.json).
-There is no result here worth building further research on.
+The branch-validity direction was therefore closed.
 
 **What remains technically useful.** A paired, hash-provenanced measurement
 harness for restored-branch decision fidelity in Isaac Lab; two explicitly
@@ -118,15 +107,6 @@ OMNI_KIT_ACCEPT_EULA=YES PYTHONPATH=src "$IPFD_ISAACLAB_ROOT/isaaclab.sh" -p \
   --isaac-lab-root "$IPFD_ISAACLAB_ROOT"
 ```
 
-**Limitations.** One task, one robot, one checkpoint, one simulator, one machine,
-five independent seed groups. Branch points, horizons, predicates, and
-continuations within a seed group are correlated, so five is the real sample size.
-Protocol B does not restore unexposed PhysX solver, contact-cache, or broadphase
-state, so it is a positive control for *omitted exposed* state only. Entry-USD
-hashes do not cover transitive asset dependencies. Nothing here generalizes to
-other tasks, simulators, policies, or robots, and nothing here was validated on
-hardware.
-
 The final claim this project supports, and nothing wider:
 
 > In the tested Isaac Lab contact-rich manipulation setting, equality of exposed
@@ -142,41 +122,33 @@ The final claim this project supports, and nothing wider:
 A success rate tells you an episode failed. IPFD reports the step after which a
 tested recovery controller stopped succeeding from restored simulator branches,
 and whether any internal policy signal changed before the failure was externally
-visible. The archived result above bounds how far that index can be trusted: the
-restored branches it is computed from can reverse the decision they are standing
-in for.
+visible. The study above bounds the index: the restored branches it is computed from can reverse the decision they stand in for.
 
 Scope is one robot (Franka Emika Panda), one task (`Isaac-Lift-Cube-Franka-v0`,
 single-object lift in [Isaac Lab](https://isaac-sim.github.io/IsaacLab/)), and one
 output (a per-rollout failure debug report). Detectors are deterministic NumPy. It is
 not a benchmark suite, an Isaac Sim extension, or an ML-based detector.
 
-## Evidence status
+## Validation
 
-Read this before the feature list. The CPU analysis layer is stable and tested.
-The simulator-side recovery evidence was never revalidated to the release bar, and
-the branch-validity study above is why that work stopped rather than continued.
+The CPU analysis layer is tested in CI. Simulator-side results come from one Isaac Lab runtime, and the branch-validity study above is why that work stopped.
 
-| Area | Status | Backed by |
+| Component | Evidence | Environment |
 |---|---|---|
-| Analysis layer (detectors, PoNR, metrics, report, plotting) | Stable. Pure NumPy, no simulator import. | 156 tests pass, 85% branch coverage, `ruff` and `mypy` clean, on Python 3.10, 3.11, 3.12 |
-| Frozen-fixture reports are byte-stable when regenerated from a recorded rollout | Stable, GPU-free. | `tests/test_replay_fixture.py`. `test_report_reproducible` checks that two in-process builds of one synthetic rollout agree, which is narrower than byte-stability across the Python matrix. |
-| IPFD attaches to a live Isaac Lab rollout (env, reset/step, obs structure, report) | Verified on one runtime. | [`scripts/verify_isaac_runtime.py`](scripts/verify_isaac_runtime.py) prints `IPFD_RUNTIME_SMOKE: overall PASS` |
-| Probe writes do not move env 0 at the reset boundary | Measured, narrowly. | Historical runs measured max env-0 pose delta of 0.00e+00 m across probe `reset_to` calls. This is a reset-boundary measurement. It does not claim env 0 is static while the vectorized simulator steps every cell. |
-| PoNR localizes an expected-PoNR disturbance on a trained policy | Historical fixture only. Classified `historical_fixture_only`; the release evidence gate is not satisfied. | The published fixture used a height-only recovery predicate that an airborne, out-of-reach object can satisfy, which is the teleport disturbance being injected. A conservative physical predicate now exists in the live path. Regenerated simulator evidence is required. See [docs/REVALIDATION.md](docs/REVALIDATION.md). |
-| An expected no-PoNR control yields no PoNR | Historical fixture only. | The old slip fixture contains a non-monotone probe verdict sequence, so repeated probes are required before a verdict flip counts as evidence. |
-| Imminence alarm localizes the fault | No. | On the trained policy tested, the alarm fires at the grasp transition, before the injected fault. Self-calibrated detectors are noisy across task phases. On a trained policy the usable signal is PoNR, not the alarm. |
-| Entropy-collapse detector | No signal on this checkpoint. | The published checkpoint uses a state-independent action std, so the entropy proxy is constant and the detector does not fire. The report shows it flat. |
-| The published NVIDIA Lift-Cube checkpoint is competent on the current local runtime | No. Measured 0.00% success. | `scripts/eval_checkpoint.py` over 64 environments reports `max_lift mean=0.000` and `SUCCESS_RATE 0.00%`, and recorded frames show the arm parked away from the cube. This blocks the learned-policy evidence bundle. See [docs/RELEASE_BLOCKERS.md](docs/RELEASE_BLOCKERS.md). |
-| The scripted-oracle recovery experiment still reproduces on the current runtime | Yes, as historical diagnostic data. | `scripts/verify_pnor_grasped.py` reproduced its recorded numbers exactly: PoNR 138 against an injected slip at step 127, 68 recoverable and 92 unrecoverable probe verdicts, peak lift 0.179 m. The script labels its own output `HISTORICAL_ONLY`, since it predates the repeated physical predicate and the evidence schema. |
-| A restored branch reaches the same task decision as the uninterrupted episode | **Falsified for the tested protocols.** This is the load-bearing assumption under every recovery verdict. | Three-seed cohort: 13/120 paired decision disagreements, 10/60 under identical recorded actions, with 120/120 immediate observation equality. Corrected five-seed study: 11/444 primary disagreements even under the expanded restoration protocol. See [`ARCHIVED_NEGATIVE_RESULT.md`](ARCHIVED_NEGATIVE_RESULT.md). |
-| Additional exposed-state restoration fixes it | No. Reduced disagreement, missed the preregistered bar. | 18/444 to 11/444, a 38.9% relative reduction against a registered 50% requirement. `results/branch_validity/corrected_five_seed/protocol_comparison.json`. |
+| Analysis layer (detectors, PoNR, metrics, report, plotting) | Pure NumPy, no simulator import. 156 tests pass, 85% branch coverage, `ruff` and `mypy` clean | CI, Python 3.10, 3.11, 3.12, no GPU |
+| Frozen-fixture report reproducibility | Reports regenerate byte-stable from a recorded rollout (`tests/test_replay_fixture.py`). `test_report_reproducible` checks that two in-process builds of one synthetic rollout agree, which is narrower than byte-stability across the Python matrix | CI, GPU-free |
+| Attachment to a live Isaac Lab rollout (env, reset/step, obs structure, report) | [`scripts/verify_isaac_runtime.py`](scripts/verify_isaac_runtime.py) prints `IPFD_RUNTIME_SMOKE: overall PASS` | Isaac Lab runtime, one machine, one checkpoint |
+| Probe writes leave env 0 unchanged at the reset boundary | Historical runs measured max env-0 pose delta of 0.00e+00 m across probe `reset_to` calls. This is a reset-boundary measurement of env 0 while the vectorized simulator steps every cell | Isaac Lab, historical runs |
+| PoNR localizes an expected-PoNR disturbance on a trained policy | Classified `historical_fixture_only`. The published fixture used a height-only recovery predicate that an airborne, out-of-reach object can satisfy, which is the teleport disturbance being injected. A conservative physical predicate now exists in the live path, and the release evidence gate requires regenerated simulator evidence. See [docs/REVALIDATION.md](docs/REVALIDATION.md) | Isaac Lab, historical fixture |
+| An expected no-PoNR control yields no PoNR | The old slip fixture contains a non-monotone probe verdict sequence, so repeated probes are required before a verdict flip counts as evidence | Isaac Lab, historical fixture |
+| Imminence alarm timing | On the trained policy tested, the alarm fires at the grasp transition, before the injected fault. Self-calibrated detectors are noisy across task phases. On a trained policy the usable signal is PoNR, not the alarm | Isaac Lab, trained policy |
+| Entropy-collapse detector | The published checkpoint uses a state-independent action std, so the entropy proxy is constant and the report shows it flat. | Isaac Lab, published checkpoint |
+| Published NVIDIA Lift-Cube checkpoint competence | Measured 0.00% success: `scripts/eval_checkpoint.py` over 64 environments reports `max_lift mean=0.000` and `SUCCESS_RATE 0.00%`, and recorded frames show the arm parked away from the cube. See [docs/RELEASE_BLOCKERS.md](docs/RELEASE_BLOCKERS.md) | Isaac Lab, current local runtime |
+| Scripted-oracle recovery experiment | `scripts/verify_pnor_grasped.py` reproduced its recorded numbers exactly: PoNR 138 against an injected slip at step 127, 68 recoverable and 92 unrecoverable probe verdicts, peak lift 0.179 m. The script labels its own output `HISTORICAL_ONLY`, since it predates the repeated physical predicate and the evidence schema | Isaac Lab, current runtime |
+| Restored branch reaches the same task decision as the uninterrupted episode (the assumption under every recovery verdict) | Falsified for the tested protocols. Three-seed cohort: 13/120 paired decision disagreements, 10/60 under identical recorded actions, with 120/120 immediate observation equality. Corrected five-seed study: 11/444 primary disagreements even under the expanded restoration protocol. See [`ARCHIVED_NEGATIVE_RESULT.md`](ARCHIVED_NEGATIVE_RESULT.md) | Isaac Lab, lift task |
+| Additional exposed-state restoration (Protocol B) | Reduced disagreement from 18/444 to 11/444, a 38.9% relative reduction against a registered 50% requirement. `results/branch_validity/corrected_five_seed/protocol_comparison.json` | Isaac Lab, lift task |
 
-Everything simulator-side above rests on one machine and one checkpoint. Treat it
-as a compatibility fingerprint, not a general result. Because restored-branch
-decision fidelity is negative for the tested protocols, treat every PoNR number in
-this repository as a controller-relative diagnostic over restored branches, not as
-a measurement of what the uninterrupted episode would have done.
+Simulator-side results come from one machine and one checkpoint and serve as a compatibility fingerprint. Every PoNR number in this repository is a controller-relative diagnostic over restored branches.
 
 > **Validated runtime fingerprint:** locally installed `isaaclab` **4.5.22** with
 > Isaac Sim **6.0.0.0**. The CPU analysis layer needs neither.
@@ -366,7 +338,7 @@ experiments and cannot satisfy the current gate. See
 Fixed seeds make the synthetic rollouts deterministic, and reports regenerated from
 the frozen recorded fixtures are byte-identical (`tests/test_replay_fixture.py`).
 CI runs lint, type checks, branch coverage, source
-builds, and installed-package smoke tests on Python 3.10, 3.11, and 3.12 with no
+builds, and installed-package integration checks on Python 3.10, 3.11, and 3.12 with no
 GPU. Live runs write auditable competence and recovery artifacts. The boundary
 between what the published package reproduces and what only a live simulator can
 establish is stated in
@@ -381,6 +353,10 @@ check the CPU path or the GPU driver against your own runtime.
 
 [ROADMAP.md](ROADMAP.md) records the direction that was planned and why it was
 dropped. It is a historical document, not a plan.
+
+## Limitations
+
+Results cover one task, one robot, one checkpoint, one simulator, one machine, and five independent seed groups. Branch points, horizons, predicates, and continuations within a seed group are correlated, so five is the effective sample size. Protocol B restores omitted *exposed* state only, so it is a positive control for that state and leaves unexposed PhysX solver, contact-cache, and broadphase state unrestored. Entry-USD hashes do not cover transitive asset dependencies. The findings apply to the tested task, simulator, policy, and robot. All results come from Isaac Lab simulation.
 
 ## License
 

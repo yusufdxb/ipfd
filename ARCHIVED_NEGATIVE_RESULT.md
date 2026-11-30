@@ -1,6 +1,6 @@
-# IPFD: archived negative result
+# IPFD: restored-branch decision fidelity study (archived)
 
-Verdict: **archive as an honest negative.** The branch-validity research direction
+Verdict: **archive; restored branches did not preserve decisions under the tested protocols.** The branch-validity research direction
 is stopped. IPFD did not demonstrate a flagship research capability. This document
 is the standalone record of what was asked, what was measured, and why the work
 ended. Implementation detail lives in the protocol documents it links to and is not
@@ -294,8 +294,8 @@ filed, submitted, or shown to anyone, and requires human review before it is.
 - No held-out validity gate was trained or evaluated. No downstream decision was
   corrected. No causal attribution was performed. No formal certification of any
   kind is offered or implied.
-- No physical-robot validation. Nothing here says anything about real hardware.
-- The negative result does not show that simulators are unreliable, that Isaac Lab
+- All results come from Isaac Lab simulation, and they describe simulator restore behavior.
+- These results do not show that simulators are unreliable, that Isaac Lab
   is defective, or that a state is physically irrecoverable. It shows that two
   specific restoration protocols, in one setting, did not preserve one specific
   class of downstream decision.
@@ -313,8 +313,8 @@ stopping_rule.positive_control_meaningfully_improved = false
 The rule was written before the outcome was known, it was applied without
 amendment, and no post-hoc rescue was attempted: no new predicate, no dropped
 stratum, no re-weighted horizon, no additional seeds run until the number moved.
-Research development on IPFD stops here. The repository is retained as a rigorous
-negative result with its evidence trail intact.
+Research development on IPFD stops here. The repository is retained as a
+study with its evidence trail intact.
 
 ## 13. Reproduction commands
 

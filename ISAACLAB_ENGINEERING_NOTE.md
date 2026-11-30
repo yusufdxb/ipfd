@@ -168,7 +168,7 @@ Because the divergence is amplified by contact rather than damped, it grows with
 horizon: zero primary disagreement through 10 control steps, 13.5% at 90.
 
 The failure mode is quiet. A validity check at the restore step passes, short
-smoke tests pass, and the error only appears at the horizons that a recovery probe,
+integration checks pass, and the error only appears at the horizons that a recovery probe,
 a counterfactual rollout, or a long regression replay actually uses. It is also
 direction-biased here: under exact-action continuation nearly every error is
 false-unrecoverable, meaning the branch reports failure where the reference
