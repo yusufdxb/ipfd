@@ -1,6 +1,6 @@
 # IPFD: restored-branch decision fidelity study (archived)
 
-Verdict: **archive; restored branches did not preserve decisions under the tested protocols.** The branch-validity research direction
+Verdict: **archive; restored branches reversed the uninterrupted decision in 13 of 120 paired comparisons (three-seed cohort) and 11 of 444 (corrected five-seed study, expanded restoration protocol), and the positive control (Protocol B) missed its preregistered 50 percent bar (18/444 to 11/444, 38.9 percent).** The branch-validity research direction
 is stopped. IPFD did not demonstrate a flagship research capability. This document
 is the standalone record of what was asked, what was measured, and why the work
 ended. Implementation detail lives in the protocol documents it links to and is not
