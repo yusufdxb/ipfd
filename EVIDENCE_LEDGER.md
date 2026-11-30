@@ -56,7 +56,7 @@ Statuses:
 - [`results/branch_validity/corrected_five_seed/protocol_comparison.json`](results/branch_validity/corrected_five_seed/protocol_comparison.json)
   stores the corrected five-seed protocol comparison and preregistered stopping
   decision.
-- [`results/branch_validity/corrected_five_seed/per_branch_records.jsonl`](results/branch_validity/corrected_five_seed/per_branch_records.jsonl)
+- `results/branch_validity/corrected_five_seed/per_branch_records.jsonl` (raw per-branch records, kept out of the repository)
   contains 5,328 machine-readable decision records.
 - [`results/branch_validity/corrected_five_seed/protocol_strata.json`](results/branch_validity/corrected_five_seed/protocol_strata.json)
   reports the primary comparison by phase, horizon, disturbance, seed, and
